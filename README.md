@@ -3,6 +3,8 @@
 Inmobiliaria industrial, residencial y comercial en San Luis Potosí (enfoque principal: industrial).
 
 - `index.html`: la página completa.
+- `propiedades.js`: la lista de propiedades (ahí se agregan o cambian).
+- `ficha.html`: ficha descargable en PDF de cada propiedad (`ficha.html?id=1`).
 - `fotos/`: carrusel de portada y propiedades de ejemplo.
 - `logo.png`, `icono.png`, `icono-blanco.png`: logo.
 

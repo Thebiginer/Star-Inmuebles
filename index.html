@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star Inmuebles - sitio en vivo</title>
-<meta name="claude:search" content="Vista previa en vivo del sitio web de una inmobiliaria en San Luis Potosí enfocada en naves y terrenos industriales, además de casas. Tiene un buscador de propiedades destacado al inicio, ilustraciones de naves y casas donde irán las fotos, sección para dueños que quieren vender o rentar, servicios y contacto. Identidad en rojo, gris y carbón, estilo portal inmobiliario industrial.">
+<title>Star Inmuebles | Inmobiliaria industrial, residencial y comercial en San Luis Potosí</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -118,7 +117,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}nav .btn:hover{color:#fff
 .card svg,.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .tag{font-size:12px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
-.card h3{font-size:20px}.price{font:600 21px Oswald,sans-serif}
+.card h3{font-size:20px}.ficha{margin-top:6px;align-self:flex-start;font-size:14px;font-weight:600;color:var(--red);text-decoration:none;border:1.5px solid var(--red);border-radius:6px;padding:8px 14px}.ficha:hover{background:var(--red);color:#fff}.price{font:600 21px Oswald,sans-serif}
 .empty{padding:28px;border:1px dashed #CFCBC4;border-radius:10px;text-align:center;color:var(--mute)}
 </style>
 <section id="propiedades"><div class="wrap">
@@ -194,6 +193,7 @@ footer img{height:28px;vertical-align:middle;margin-right:8px}
 </div></section>
 <footer><div class="wrap"><span><img src="icono-blanco.png" alt="">© 2026 Star Inmuebles · San Luis Potosí</span><span>Aviso de privacidad</span></div></footer>
 
+<script src="propiedades.js"></script>
 <script>
 {
 const D=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD3E4"/><stop offset="1" stop-color="#EEF2F5"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8C3B8"/><stop offset="1" stop-color="#A9A398"/></linearGradient><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC0DD"/><stop offset=".55" stop-color="#5E86A8"/><stop offset="1" stop-color="#3F607E"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DB97A"/><stop offset="1" stop-color="#5E8C4E"/></linearGradient></defs>`;
@@ -241,19 +241,10 @@ const svg=(t,v=0)=>{let a=art[t];
 if(v===2&&t==='Nave industrial')a=a.replace(/<g><rect x="196"[\s\S]*?<\/g>$/,'')+tree(214,176,1)+tree(250,178,.85)+tree(282,176,1.1);
 const body=v===1?`<g transform="translate(300 0) scale(-1 1)">${a.replace(/<text[\s\S]*?<\/text>/g,'')}</g>`:a;
 return `<svg viewBox="0 0 300 200" role="img" aria-label="Ilustración de ${t.toLowerCase()}">${body}</svg>`};
-const props=[
-{t:'Nave industrial',op:'renta',z:'Zona Industrial',f:1,n:'Nave con andenes de carga',d:'2,400 m² construcción · 3 andenes',p:'$180 mil / mes',m:0},
-{t:'Nave industrial',op:'venta',z:'Villa de Pozos',f:2,v:1,n:'Nave en parque industrial',d:'5,000 m² construcción · oficinas',p:'$48M',m:48},
-{t:'Nave industrial',op:'renta',z:'Corredor 57',f:3,v:2,n:'Nave sobre carretera 57',d:'1,200 m² construcción · patio de maniobras',p:'$95 mil / mes',m:0},
-{t:'Terreno industrial',op:'venta',z:'Villa de Pozos',f:4,n:'Terreno industrial con dos frentes',d:'10,000 m² · uso de suelo industrial',p:'$32M',m:32},
-{t:'Casa',op:'venta',z:'Lomas',f:5,n:'Casa en privada con jardín',d:'3 recámaras · 3.5 baños · 280 m²',p:'$5.4M',m:5.4},
-{t:'Casa',op:'venta',z:'Soledad',f:6,v:1,n:'Casa nueva en fraccionamiento',d:'3 recámaras · 2 baños · 120 m²',p:'$2M',m:2},
-{t:'Departamento',op:'renta',z:'Lomas',f:7,n:'Departamento con amenidades',d:'2 recámaras · 2 baños · 95 m²',p:'$18 mil / mes',m:0},
-{t:'Local u oficina',op:'renta',z:'Soledad',f:8,n:'Local comercial sobre avenida',d:'120 m² · estacionamiento',p:'$25 mil / mes',m:0}
-];
+const props=window.PROPS;
 const $=s=>document.querySelector(s);
 let op='venta';
-const card=x=>`<article class="card">${x.f?`<img src="fotos/foto-0${x.f}.jpg" alt="${x.n}" loading="lazy" width="300" height="200">`:svg(x.t,x.v||0)}<div class="b"><span class="tag">${x.t} · ${x.op==='venta'?'Venta':'Renta'}</span><h3>${x.n}</h3><span style="color:var(--mute);font-size:15px">${x.z} · ${x.d}</span><span class="price">${x.p}</span></div></article>`;
+const card=x=>`<article class="card">${x.f?`<img src="fotos/foto-0${x.f}.jpg" alt="${x.n}" loading="lazy" width="300" height="200">`:svg(x.t,x.v||0)}<div class="b"><span class="tag">${x.t} · ${x.op==='venta'?'Venta':'Renta'}</span><h3>${x.n}</h3><span style="color:var(--mute);font-size:15px">${x.z} · ${x.d}</span><span class="price">${x.p}</span><a class="ficha" href="ficha.html?id=${x.id}" target="_blank" rel="noopener">Descargar ficha</a></div></article>`;
 const show=(list,title)=>{$('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay propiedades con esos filtros. Escríbenos y te buscamos opciones.</p>';$('#res-titulo').textContent=title};
 const cats=[['Naves en renta',p=>p.t==='Nave industrial'&&p.op==='renta'],['Naves en venta',p=>p.t==='Nave industrial'&&p.op==='venta'],['Terrenos industriales',p=>p.t==='Terreno industrial'],['Casas y departamentos',p=>p.t==='Casa'||p.t==='Departamento'],['Locales y oficinas',p=>p.t==='Local u oficina']];
 $('#cats').innerHTML=cats.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}<b>${props.filter(c[1]).length}</b></button>`).join('');

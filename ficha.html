@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de propiedad | Star Inmuebles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B20000;--gray:#7B7979;--char:#1C1C1E;--light:#F4F3F1;--mute:#55575C;--line:#E4E2DE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--char);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:Oswald,Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
+.bar{max-width:8.5in;margin:0 auto;padding:16px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.red{background:var(--red);color:#fff}.ghost{border:1.5px solid var(--char);color:var(--char);background:transparent}
+.sheet{max-width:8.5in;margin:0 auto 32px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 32px;border-bottom:4px solid var(--red)}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px Oswald,sans-serif;color:var(--gray);letter-spacing:.03em}
+.brand img{height:34px;width:auto}
+.kind{font:600 13px Inter,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--light)}
+.body{padding:24px 32px 28px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:30px;text-transform:uppercase}
+.where{color:var(--mute);margin-top:4px}
+.price{font:600 30px Oswald,sans-serif;color:var(--red);white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+h2{font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;color:var(--gray)}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px solid var(--line)}td:first-child{color:var(--mute);width:42%}
+ul{margin:0;padding:0;list-style:none}
+li{padding:7px 0 7px 18px;border-bottom:1px solid var(--line);position:relative}
+li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--red)}
+.desc{margin-top:20px}.desc p{margin:0;color:var(--mute)}
+.foot{background:var(--char);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 32px}
+.foot .brand{color:#fff;font-size:17px}.foot .brand img{height:26px}
+.foot p{margin:0;font-size:13px;line-height:1.6;text-align:right}
+.foot b{font-size:15px}
+.empty{max-width:8.5in;margin:40px auto;padding:0 16px}
+@media (max-width:600px){.cols{grid-template-columns:1fr}.head,.body,.foot{padding-left:18px;padding-right:18px}h1{font-size:24px}.price{font-size:24px}.foot p{text-align:left}}
+@page{size:letter;margin:0.4in}
+@media print{
+body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{display:none}.sheet{box-shadow:none;margin:0;max-width:none}
+.photo{aspect-ratio:auto;height:3.6in}
+.cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+<button class="btn red" type="button" id="descargar">Descargar PDF</button>
+<a class="btn ghost" href="index.html#propiedades">Volver a la página</a>
+</div>
+<main id="ficha"></main>
+<script src="propiedades.js"></script>
+<script>
+{
+const id=+new URLSearchParams(location.search).get('id');
+const x=(window.PROPS||[]).find(p=>p.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const root=document.getElementById('ficha');
+if(!x){
+  root.innerHTML='<p class="empty">No encontramos esta propiedad. <a href="index.html#propiedades">Ver todas las propiedades</a>.</p>';
+  document.getElementById('descargar').hidden=true;
+}else{
+  document.title=`Ficha ${x.n} | Star Inmuebles`;
+  const feats=x.d.split(' · ').map(f=>`<li>${esc(f)}</li>`).join('');
+  root.innerHTML=`<article class="sheet">
+<header class="head"><div class="brand"><img src="icono.png" alt="">STAR INMUEBLES</div><div class="kind">Ficha de propiedad<br>${esc(x.t)} en ${x.op==='venta'?'venta':'renta'}</div></header>
+${x.f?`<img class="photo" src="fotos/foto-0${x.f}.jpg" alt="${esc(x.n)}">`:''}
+<div class="body">
+<div class="top"><div><h1>${esc(x.n)}</h1><div class="where">${esc(x.z)}, San Luis Potosí</div></div><div class="price">${esc(x.p)}</div></div>
+<div class="cols">
+<section><h2>Datos generales</h2><table>
+<tr><td>Tipo</td><td>${esc(x.t)}</td></tr>
+<tr><td>Operación</td><td>${x.op==='venta'?'Venta':'Renta'}</td></tr>
+<tr><td>Zona</td><td>${esc(x.z)}</td></tr>
+<tr><td>Precio</td><td>${esc(x.p)}</td></tr>
+</table></section>
+<section><h2>Características</h2><ul>${feats}</ul></section>
+</div>
+${x.desc?`<section class="desc"><h2>Descripción</h2><p>${esc(x.desc)}</p></section>`:''}
+</div>
+<footer class="foot"><div class="brand"><img src="icono-blanco.png" alt="">STAR INMUEBLES</div><p>Inmobiliaria industrial, residencial y comercial en San Luis Potosí<br><b>WhatsApp 444 313 4596</b></p></footer>
+</article>`;
+  document.getElementById('descargar').addEventListener('click',()=>window.print());
+}
+}
+</script>
+</body>
+</html>
