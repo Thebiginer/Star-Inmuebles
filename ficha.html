@@ -52,7 +52,8 @@ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <body>
 <div class="bar">
 <button class="btn red" type="button" id="descargar">Descargar PDF</button>
-<a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+<a class="btn wa" id="me" href="#" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+<a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Compartir</a>
 <a class="btn ghost" href="index.html#propiedades">Volver a la página</a>
 </div>
 <main id="ficha"></main>
@@ -65,7 +66,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const root=document.getElementById('ficha');
 if(!x){
   root.innerHTML='<p class="empty">No encontramos esta propiedad. <a href="index.html#propiedades">Ver todas las propiedades</a>.</p>';
-  document.getElementById('descargar').hidden=true;document.getElementById('wa').hidden=true;
+  document.getElementById('descargar').hidden=true;document.getElementById('wa').hidden=true;document.getElementById('me').hidden=true;
 }else{
   document.title=`Ficha ${x.n} | Star Inmuebles`;
   const feats=x.d.split(' · ').map(f=>`<li>${esc(f)}</li>`).join('');
@@ -90,6 +91,7 @@ ${x.desc?`<section class="desc"><h2>Descripción</h2><p>${esc(x.desc)}</p></sect
   document.getElementById('descargar').addEventListener('click',()=>window.print());
   const url=location.href.split('#')[0];
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(`Te comparto esta propiedad de Star Inmuebles:\n${x.n} · ${x.z}\n${x.p}\nVe la ficha aquí: ${url}`);
+  document.getElementById('me').href='https://wa.me/524443134596?text='+encodeURIComponent(`Hola, me interesa esta propiedad: ${x.n} · ${x.z} (${x.p}).\n${url}`);
 }
 }
 </script>

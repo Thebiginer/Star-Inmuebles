@@ -117,7 +117,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}nav .btn:hover{color:#fff
 .card svg,.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .tag{font-size:12px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
-.card h3{font-size:20px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ficha{font-size:14px;font-weight:600;color:var(--red);text-decoration:none;border:1.5px solid var(--red);border-radius:6px;padding:8px 14px}.ficha:hover{background:var(--red);color:#fff}.ficha.wa{border-color:#1C7C46;color:#1C7C46}.ficha.wa:hover{background:#1C7C46;color:#fff}.price{font:600 21px Oswald,sans-serif}
+.card h3{font-size:20px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ficha{font-size:14px;font-weight:600;color:var(--red);text-decoration:none;border:1.5px solid var(--red);border-radius:6px;padding:8px 14px}.ficha:hover{background:var(--red);color:#fff}.ficha.wa{background:#1C7C46;border-color:#1C7C46;color:#fff}.ficha.wa:hover{background:#15633A}.price{font:600 21px Oswald,sans-serif}
 .empty{padding:28px;border:1px dashed #CFCBC4;border-radius:10px;text-align:center;color:var(--mute)}
 </style>
 <section id="propiedades"><div class="wrap">
@@ -245,7 +245,8 @@ const props=window.PROPS;
 const $=s=>document.querySelector(s);
 let op='venta';
 const wa=x=>'https://wa.me/?text='+encodeURIComponent(`Te comparto esta propiedad de Star Inmuebles:\n${x.n} · ${x.z}\n${x.p}\nVe la ficha aquí: ${new URL('ficha.html?id='+x.id,location.href).href}`);
-const card=x=>`<article class="card">${x.f?`<img src="fotos/foto-0${x.f}.jpg" alt="${x.n}" loading="lazy" width="300" height="200">`:svg(x.t,x.v||0)}<div class="b"><span class="tag">${x.t} · ${x.op==='venta'?'Venta':'Renta'}</span><h3>${x.n}</h3><span style="color:var(--mute);font-size:15px">${x.z} · ${x.d.split(' · ').slice(0,2).join(' · ')}</span><span class="price">${x.p}</span><div class="acts"><a class="ficha" href="ficha.html?id=${x.id}" target="_blank" rel="noopener">Descargar ficha</a><a class="ficha wa" href="${wa(x)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div></article>`;
+const me=x=>'https://wa.me/524443134596?text='+encodeURIComponent(`Hola, me interesa esta propiedad: ${x.n} · ${x.z} (${x.p}).\n${new URL('ficha.html?id='+x.id,location.href).href}`);
+const card=x=>`<article class="card">${x.f?`<img src="fotos/foto-0${x.f}.jpg" alt="${x.n}" loading="lazy" width="300" height="200">`:svg(x.t,x.v||0)}<div class="b"><span class="tag">${x.t} · ${x.op==='venta'?'Venta':'Renta'}</span><h3>${x.n}</h3><span style="color:var(--mute);font-size:15px">${x.z} · ${x.d.split(' · ').slice(0,2).join(' · ')}</span><span class="price">${x.p}</span><div class="acts"><a class="ficha" href="ficha.html?id=${x.id}" target="_blank" rel="noopener">Descargar ficha</a><a class="ficha" href="${wa(x)}" target="_blank" rel="noopener">Compartir</a><a class="ficha wa" href="${me(x)}" target="_blank" rel="noopener">Contactar por WhatsApp</a></div></div></article>`;
 const show=(list,title)=>{$('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay propiedades con esos filtros. Escríbenos y te buscamos opciones.</p>';$('#res-titulo').textContent=title};
 const cats=[['Naves en renta',p=>p.t==='Nave industrial'&&p.op==='renta'],['Naves en venta',p=>p.t==='Nave industrial'&&p.op==='venta'],['Terrenos industriales',p=>p.t==='Terreno industrial'],['Casas y departamentos',p=>p.t==='Casa'||p.t==='Departamento'],['Locales y oficinas',p=>p.t==='Local u oficina']];
 $('#cats').innerHTML=cats.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}<b>${props.filter(c[1]).length}</b></button>`).join('');
